@@ -19,7 +19,7 @@ path = "src/main.rs"
 [dependencies]
 gust-lang = { path = "../gust-lang", version = "0.4.1" }
 clap = { version = "4", features = ["derive"] }
-notify = "8"
+notify = "9"
 notify-debouncer-mini = "0.7"
 walkdir = "2"
 colored = "3"
