@@ -20,7 +20,7 @@ path = "src/main.rs"
 gust-lang = { path = "../gust-lang", version = "0.4.1" }
 clap = { version = "4", features = ["derive"] }
 notify = "8"
-notify-debouncer-mini = "0.7"
+notify-debouncer-mini = "0.8"
 walkdir = "2"
 colored = "3"
 globset = "0.4"
