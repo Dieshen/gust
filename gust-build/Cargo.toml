@@ -14,7 +14,7 @@ description = "Cargo build-script integration for compiling Gust .gu files durin
 
 [dependencies]
 gust-lang = { path = "../gust-lang", version = "0.4.1" }
-walkdir = "2"
+walkdir = "3"
 
 [dev-dependencies]
 tempfile = "3"

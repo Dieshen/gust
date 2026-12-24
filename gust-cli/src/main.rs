@@ -6,7 +6,7 @@ use gust_lang::{
     parse_program, parse_program_with_errors, validate_go_target, validate_program,
 };
 use notify::RecursiveMode;
-use notify_debouncer_mini::{DebouncedEventKind, new_debouncer};
+use notify_debouncer_mini::{DebouncedEventBatch, DebouncedEventKind, new_debouncer};
 use serde::Deserialize;
 use std::collections::HashSet;
 use std::env;
@@ -1114,7 +1114,7 @@ fn watch_files(dir: &Path, target: &str, package: Option<&str>) -> Result<(), St
 
     loop {
         match rx.recv() {
-            Ok(Ok(events)) => {
+            Ok(Ok(DebouncedEventBatch::Events(events))) => {
                 for event in events {
                     if !matches!(
                         event.kind,
@@ -1139,6 +1139,9 @@ fn watch_files(dir: &Path, target: &str, package: Option<&str>) -> Result<(), St
                     }
                 }
             }
+            // The system dropped events, so there is no list of what changed. The
+            // batch type is non-exhaustive; treat anything new the same way.
+            Ok(Ok(_)) => compile_all_gu_files(dir, target, package),
             Ok(Err(e)) => eprintln!("watch error: {e}"),
             Err(e) => return Err(format!("watch channel failed: {e}")),
         }
