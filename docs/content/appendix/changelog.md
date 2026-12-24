@@ -52,13 +52,13 @@ Mirrors the repository's `CHANGELOG.md`, which follows [Keep a Changelog](https:
 
 - A removed `--target` fails with a message naming the replacement path rather than a bare "unsupported target".
 
-== 0.4.1 — 2026-08-03
+== "0.4.1 (2026-08-03)"
 
 ### Fixed
 
 - **`spawn` argument count is checked against the child's constructor.** A machine is constructed from the fields of its *first* state, so that is the arity a `spawn` argument list must match. `spawn Worker(job)` against a `Worker` whose first state is fieldless generated `Worker::new(job)` against `fn new() -> Self` — `E0061` — while `gust check` reported "Check passed". Now a validator error, mirroring the `goto` arity check. Shipped in 0.4.0; not a regression from 0.3.0, where `spawn` discarded its arguments entirely.
 
-== 0.4.0 — 2026-08-03
+== "0.4.0 (2026-08-03)"
 
 Published to crates.io across all seven crates. The theme of this cycle is that generated code is now compiled by a real toolchain on every backend — which is how most of the fixes below were found.
 
@@ -109,7 +109,7 @@ Published to crates.io across all seven crates. The theme of this cycle is that 
 
 - **`gust generate` output paths are confined.** A manifest's `[targets.*]` `output` could resolve anywhere the invoking user could write, via `..` segments or an absolute path. Since cloning a repository and running `gust generate` inside it is ordinary — and the `gust.toml` arrives with the repository — outputs must now resolve beneath either the manifest directory or the current directory, checked after normalising `.` and `..`. `--allow-outside` lifts the restriction. Affects 0.3.0.
 
-== 0.3.0 (2026-07-27)
+== "0.3.0 (2026-07-27)"
 
 Contract packages, plus two generated-code fixes found by dogfooding Gust into a downstream project.
 
@@ -132,7 +132,7 @@ Contract packages, plus two generated-code fixes found by dogfooding Gust into a
 
 - **Generated Rust is compile-tested against a trait implementor.** The codegen compilation test was `#[ignore]`d and so had never run in CI, and it only ever compiled emitted code, never code implementing a generated effect trait. Both bugs above were invisible as a result.
 
-== 0.2.1 (2026-05-12)
+== "0.2.1 (2026-05-12)"
 
 Patch release focused on workflow-runtime metadata and release hygiene.
 
@@ -146,7 +146,7 @@ Patch release focused on workflow-runtime metadata and release hygiene.
 - `clap`, `assert_cmd`, and `tokio` maintenance updates.
 - CI coverage artifact upload moved to `actions/upload-artifact@v7` (#70).
 
-== 0.2.0 (2026-04-21)
+== "0.2.0 (2026-04-21)"
 
 Workflow-runtime semantics, stronger diagnostics, schema output, and much broader test coverage.
 
@@ -178,7 +178,7 @@ Workflow-runtime semantics, stronger diagnostics, schema output, and much broade
 
 - Gust enum variants support positional payloads only. `EngineFailure` documents its position meanings in its `.gu` source.
 
-== 0.1.0 (2025-06-15)
+== "0.1.0 (2025-06-15)"
 
 Initial public release: language, tooling, and runtime end to end.
 
