@@ -56,34 +56,46 @@
       "oneOf": [
         {
           "properties": {
-            "Received": {
+            "data": {
               "$ref": "#/$defs/OrderLifecycle_Received"
+            },
+            "state": {
+              "const": "Received"
             }
           },
           "required": [
-            "Received"
+            "state",
+            "data"
           ],
           "type": "object"
         },
         {
           "properties": {
-            "Accepted": {
+            "data": {
               "$ref": "#/$defs/OrderLifecycle_Accepted"
+            },
+            "state": {
+              "const": "Accepted"
             }
           },
           "required": [
-            "Accepted"
+            "state",
+            "data"
           ],
           "type": "object"
         },
         {
           "properties": {
-            "Rejected": {
+            "data": {
               "$ref": "#/$defs/OrderLifecycle_Rejected"
+            },
+            "state": {
+              "const": "Rejected"
             }
           },
           "required": [
-            "Rejected"
+            "state",
+            "data"
           ],
           "type": "object"
         }
