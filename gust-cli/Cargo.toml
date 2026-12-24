@@ -2,7 +2,7 @@
 name = "gust-cli"
 version.workspace = true
 edition.workspace = true
-rust-version.workspace = true
+rust-version = "1.91" # notify 9; the other crates stay on the workspace version
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
@@ -19,9 +19,9 @@ path = "src/main.rs"
 [dependencies]
 gust-lang = { path = "../gust-lang", version = "0.4.1" }
 clap = { version = "4", features = ["derive"] }
-notify = "8"
-notify-debouncer-mini = "0.7"
-walkdir = "2"
+notify = "9"
+notify-debouncer-mini = "0.8"
+walkdir = "3"
 colored = "3"
 globset = "0.4"
 serde = { version = "1", features = ["derive"] }

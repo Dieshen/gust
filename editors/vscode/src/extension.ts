@@ -287,7 +287,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
       const mermaidSrc = mermaidExists
         ? diagramPanel.webview.asWebviewUri(vscode.Uri.file(mermaidPath)).toString()
-        : "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";
+        : "https://cdn.jsdelivr.net/npm/mermaid@13/dist/mermaid.min.js";
 
       diagramPanel.webview.html = buildDiagramHtml(mermaidSource, mermaidSrc);
     })
@@ -304,7 +304,7 @@ export function activate(context: vscode.ExtensionContext): void {
           const mermaidExists = fs.existsSync(mermaidPath);
           const mermaidSrc = mermaidExists
             ? diagramPanel.webview.asWebviewUri(vscode.Uri.file(mermaidPath)).toString()
-            : "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";
+            : "https://cdn.jsdelivr.net/npm/mermaid@13/dist/mermaid.min.js";
           diagramPanel.webview.html = buildDiagramHtml(mermaidSource, mermaidSrc);
         }
       }

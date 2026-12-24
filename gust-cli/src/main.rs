@@ -6,7 +6,7 @@ use gust_lang::{
     parse_program, parse_program_with_errors, validate_go_target, validate_program,
 };
 use notify::RecursiveMode;
-use notify_debouncer_mini::{DebouncedEventKind, new_debouncer};
+use notify_debouncer_mini::{DebouncedEventBatch, DebouncedEventKind, new_debouncer};
 use serde::Deserialize;
 use std::collections::HashSet;
 use std::env;
@@ -571,15 +571,15 @@ fn generate_json_schema(input: &Path, machine_filter: Option<&str>) -> Result<St
 
 /// Render JSON Schema for a program that has already been validated.
 fn render_json_schema(program: &Program, machine_filter: Option<&str>) -> Result<String, String> {
-    if let Some(name) = machine_filter {
-        if !program.machines.iter().any(|m| m.name == name) {
-            let available: Vec<&str> = program.machines.iter().map(|m| m.name.as_str()).collect();
-            return Err(format!(
-                "machine '{}' not found. Available: {}",
-                name,
-                available.join(", ")
-            ));
-        }
+    if let Some(name) = machine_filter
+        && !program.machines.iter().any(|m| m.name == name)
+    {
+        let available: Vec<&str> = program.machines.iter().map(|m| m.name.as_str()).collect();
+        return Err(format!(
+            "machine '{}' not found. Available: {}",
+            name,
+            available.join(", ")
+        ));
     }
 
     Ok(SchemaCodegen::generate_filtered(program, machine_filter))
@@ -1114,7 +1114,7 @@ fn watch_files(dir: &Path, target: &str, package: Option<&str>) -> Result<(), St
 
     loop {
         match rx.recv() {
-            Ok(Ok(events)) => {
+            Ok(Ok(DebouncedEventBatch::Events(events))) => {
                 for event in events {
                     if !matches!(
                         event.kind,
@@ -1139,6 +1139,9 @@ fn watch_files(dir: &Path, target: &str, package: Option<&str>) -> Result<(), St
                     }
                 }
             }
+            // The system dropped events, so there is no list of what changed. The
+            // batch type is non-exhaustive; treat anything new the same way.
+            Ok(Ok(_)) => compile_all_gu_files(dir, target, package),
             Ok(Err(e)) => eprintln!("watch error: {e}"),
             Err(e) => return Err(format!("watch channel failed: {e}")),
         }

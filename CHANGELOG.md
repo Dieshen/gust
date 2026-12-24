@@ -174,6 +174,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`gust watch` recompiles everything when the system drops file events.** With
+  notify 9 the watcher is told when that happens; before, those changes were
+  missed until the file was saved again.
+- **`gust-cli` needs Rust 1.91 to build**, up from 1.85, because of notify 9. The
+  other crates still need 1.85. All of them move to walkdir 3.
+
 - **`gust-build` regenerates on content, not mtime.** Output was gated on the
   source being *newer* than its `.g.rs`. After a fresh clone every file carries
   the checkout timestamp, so a stale committed output was never rewritten — the
