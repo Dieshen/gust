@@ -571,15 +571,15 @@ fn generate_json_schema(input: &Path, machine_filter: Option<&str>) -> Result<St
 
 /// Render JSON Schema for a program that has already been validated.
 fn render_json_schema(program: &Program, machine_filter: Option<&str>) -> Result<String, String> {
-    if let Some(name) = machine_filter {
-        if !program.machines.iter().any(|m| m.name == name) {
-            let available: Vec<&str> = program.machines.iter().map(|m| m.name.as_str()).collect();
-            return Err(format!(
-                "machine '{}' not found. Available: {}",
-                name,
-                available.join(", ")
-            ));
-        }
+    if let Some(name) = machine_filter
+        && !program.machines.iter().any(|m| m.name == name)
+    {
+        let available: Vec<&str> = program.machines.iter().map(|m| m.name.as_str()).collect();
+        return Err(format!(
+            "machine '{}' not found. Available: {}",
+            name,
+            available.join(", ")
+        ));
     }
 
     Ok(SchemaCodegen::generate_filtered(program, machine_filter))
