@@ -135,6 +135,8 @@
     }
   ],
   "plugins": {
+    "ai": false,
+    "mdx": false,
     "search": {},
     "git": {
       "repo": "https://github.com/Dieshen/gust",

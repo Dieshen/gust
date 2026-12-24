@@ -10,6 +10,6 @@
     "live": "docmd live"
   },
   "devDependencies": {
-    "@docmd/core": "^0.8.6"
+    "@docmd/core": "^0.10.3"
   }
 }
